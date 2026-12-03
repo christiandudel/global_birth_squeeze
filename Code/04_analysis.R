@@ -288,7 +288,7 @@
 
 ### Save simplified ############################################################
 
-  # By region
+  # By region/country
   select1 <- wpp_tfr_pop |> 
               filter(!is.na(sdg_region) & sdg_region!="" & variant_tfr=="Medium") |> 
               group_by(year,sdg_region) |> 
@@ -305,3 +305,25 @@
   # Save
   write_xlsx(select1,path="Results/by_region.xlsx")
   write_xlsx(select2,path="Results/global.xlsx")
+  
+  
+### Save TFRs ##################################################################  
+  
+  # By region/country
+  select3 <- wpp_tfr_pop |> 
+    filter(region=="World" & variant_tfr=="Medium") |>
+    select(region,year,tfr,fit) |> 
+    rename("TFRw"="tfr",
+           "TFRm"="fit")
+  
+  # Whole world
+  select4 <- wpp_tfr_pop |> 
+    filter(location_type=="Country/Area" & variant_tfr=="Medium") |>
+    select(region,year,tfr,fit) |> 
+    rename("TFRw"="tfr",
+           "TFRm"="fit")
+  
+  # Save
+  write_xlsx(select1,path="Results/tfr_by_region.xlsx")
+  write_xlsx(select2,path="Results/tfr_global.xlsx")
+  
