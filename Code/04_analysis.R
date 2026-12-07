@@ -324,6 +324,6 @@
            "TFRm"="fit")
   
   # Save
-  write_xlsx(select1,path="Results/tfr_by_region.xlsx")
-  write_xlsx(select2,path="Results/tfr_global.xlsx")
+  write_xlsx(select3,path="Results/tfr_by_region.xlsx")
+  write_xlsx(select4,path="Results/tfr_global.xlsx")
   
