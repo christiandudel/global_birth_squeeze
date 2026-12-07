@@ -309,14 +309,14 @@
   
 ### Save TFRs ##################################################################  
   
-  # By region/country
+  # World
   select3 <- wpp_tfr_pop |> 
     filter(region=="World" & variant_tfr=="Medium") |>
     select(region,year,tfr,fit) |> 
     rename("TFRw"="tfr",
            "TFRm"="fit")
   
-  # Whole world
+  # By region
   select4 <- wpp_tfr_pop |> 
     filter(location_type=="Country/Area" & variant_tfr=="Medium") |>
     select(region,year,tfr,fit) |> 
@@ -324,6 +324,6 @@
            "TFRm"="fit")
   
   # Save
-  write_xlsx(select3,path="Results/tfr_by_region.xlsx")
-  write_xlsx(select4,path="Results/tfr_global.xlsx")
+  write_xlsx(select3,path="Results/tfr_global.xlsx")
+  write_xlsx(select4,path="Results/tfr_by_region.xlsx")
   
